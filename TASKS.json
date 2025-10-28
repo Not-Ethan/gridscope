@@ -1,0 +1,68 @@
+{
+  "tasks": [
+    {
+      "id": "task-1",
+      "description": "Set up Maven project structure, shared domain models (JobRequest, JobStatus, PriorityClass), and picocli CLI entrypoint",
+      "files": [
+        "pom.xml",
+        "src/main/java/com/gridscope/Main.java",
+        "src/main/java/com/gridscope/model/PriorityClass.java",
+        "src/main/java/com/gridscope/model/JobRequest.java",
+        "src/main/java/com/gridscope/model/JobStatus.java"
+      ],
+      "test_file": "src/test/java/com/gridscope/MainTest.java",
+      "architecture_file": "architecture/task-1.md"
+    },
+    {
+      "id": "task-2",
+      "description": "Implement Fabric8 Kubernetes client wrapper and priority-aware job dispatcher with quota enforcement",
+      "files": [
+        "src/main/java/com/gridscope/k8s/KubernetesClient.java",
+        "src/main/java/com/gridscope/k8s/KubernetesOperationException.java",
+        "src/main/java/com/gridscope/dispatcher/JobDispatcher.java"
+      ],
+      "test_file": "src/test/java/com/gridscope/dispatcher/JobDispatcherTest.java",
+      "architecture_file": "architecture/task-2.md"
+    },
+    {
+      "id": "task-3",
+      "description": "Implement Javalin REST API server, Micrometer Prometheus metrics exporter, and OpenTelemetry tracing configuration",
+      "files": [
+        "src/main/java/com/gridscope/api/JobApiServer.java",
+        "src/main/java/com/gridscope/metrics/MetricsExporter.java",
+        "src/main/java/com/gridscope/tracing/TracingConfig.java"
+      ],
+      "test_file": "src/test/java/com/gridscope/api/JobApiServerTest.java",
+      "architecture_file": "architecture/task-3.md"
+    },
+    {
+      "id": "task-4",
+      "description": "Author Helm chart with all Kubernetes templates, OTel Collector and Jaeger manifests, and Grafana dashboard JSON",
+      "files": [
+        "chart/Chart.yaml",
+        "chart/values.yaml",
+        "chart/templates/deployment.yaml",
+        "chart/templates/service.yaml",
+        "chart/templates/servicemonitor.yaml",
+        "chart/templates/resourcequota.yaml",
+        "chart/templates/grafana-dashboards-cm.yaml",
+        "chart/templates/prometheus-rules.yaml",
+        "k8s/otel-collector.yaml",
+        "k8s/jaeger-all-in-one.yaml",
+        "dashboards/gridscope-overview.json"
+      ],
+      "test_file": "src/test/java/com/gridscope/helm/HelmChartTest.java",
+      "architecture_file": "architecture/task-4.md"
+    },
+    {
+      "id": "task-5",
+      "description": "Write multi-stage Dockerfile and GitHub Actions CI workflow with multi-platform Docker build and push",
+      "files": [
+        "Dockerfile",
+        ".github/workflows/ci.yml"
+      ],
+      "test_file": "src/test/java/com/gridscope/docker/DockerfileTest.java",
+      "architecture_file": "architecture/task-5.md"
+    }
+  ]
+}
