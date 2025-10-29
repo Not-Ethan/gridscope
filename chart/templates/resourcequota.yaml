@@ -1,0 +1,14 @@
+{{- range $class, $limits := .Values.resourceQuotas }}
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: gridscope-{{ $class }}
+  labels:
+    app: gridscope
+    gridscope-class: {{ $class }}
+spec:
+  hard:
+    cpu: {{ $limits.cpu | quote }}
+    memory: {{ $limits.memory | quote }}
+{{- end }}

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gridscope
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: gridscope
+spec:
+  type: ClusterIP
+  selector:
+    app: gridscope
+  ports:
+    - name: http-metrics
+      port: {{ .Values.service.port }}
+      targetPort: 8080
+      protocol: TCP

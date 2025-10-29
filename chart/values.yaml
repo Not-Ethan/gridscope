@@ -1,0 +1,29 @@
+image:
+  repository: gridscope
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+replicaCount: 1
+
+service:
+  port: 8080
+
+namespace: gridscope
+
+prometheus:
+  enabled: true
+
+tracing:
+  otlpEndpoint: "http://otel-collector:4317"
+
+# Resource quotas per priority class (applied to namespace)
+resourceQuotas:
+  critical:
+    cpu: "8"
+    memory: "16Gi"
+  standard:
+    cpu: "16"
+    memory: "32Gi"
+  batch:
+    cpu: "32"
+    memory: "64Gi"

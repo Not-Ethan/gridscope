@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gridscope-grafana-dashboards
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: gridscope
+    grafana_dashboard: "1"
+  annotations:
+    grafana_folder: GridScope
+data:
+  gridscope-overview.json: |-
+{{ .Files.Get "dashboards/gridscope-overview.json" | indent 4 }}

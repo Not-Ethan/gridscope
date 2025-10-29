@@ -1,0 +1,17 @@
+{{- if .Values.prometheus.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: gridscope
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: gridscope
+spec:
+  selector:
+    matchLabels:
+      app: gridscope
+  endpoints:
+    - port: http-metrics
+      path: /metrics
+      interval: 15s
+{{- end }}
