@@ -1,5 +1,6 @@
 package com.gridscope.helm;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.io.BufferedReader;
@@ -10,11 +11,23 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 class HelmChartTest {
 
     private static final String CHART_RELEASE = "gridscope";
     private static final String CHART_DIR = "./chart";
+
+    @BeforeAll
+    static void checkHelmAvailable() {
+        try {
+            Process p = new ProcessBuilder("helm", "version", "--short").start();
+            int exit = p.waitFor();
+            assumeTrue(exit == 0, "helm is not available on this system — skipping Helm chart tests");
+        } catch (Exception e) {
+            assumeTrue(false, "helm is not available on this system — skipping Helm chart tests");
+        }
+    }
 
     /**
      * Runs `helm template <release> <chart> [extraArgs...]` from the project root.
